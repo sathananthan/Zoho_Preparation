@@ -1,17 +1,13 @@
-
 import java.util.*;
 
-public class Main {
+public class Combination_Sum {
 
-    public static List<List<Integer>> combinationSum(
-            int[] nums, int target) {
-
+    public static List<List<Integer>> combinationSum(int[] nums, int target) {
         List<List<Integer>> result = new ArrayList<>();
-        List<Integer> current = new ArrayList<>();
 
         Arrays.sort(nums);
 
-        backtrack(nums, target, 0, current, result);
+        backtrack(nums, target, 0, new ArrayList<>(), result);
 
         return result;
     }
@@ -23,15 +19,16 @@ public class Main {
             List<Integer> current,
             List<List<Integer>> result) {
 
-        // Target reached: save this combination
+        // Base case: target reached
         if (remaining == 0) {
             result.add(new ArrayList<>(current));
             return;
         }
 
+        // Try all numbers from the current index
         for (int i = start; i < nums.length; i++) {
 
-            // No need to try larger numbers
+            // Since array is sorted, no need to continue
             if (nums[i] > remaining) {
                 break;
             }
@@ -39,7 +36,8 @@ public class Main {
             // Choose
             current.add(nums[i]);
 
-            // Explore: i allows reuse of the same number
+            // Explore
+            // i instead of i + 1 allows reuse of same number
             backtrack(
                 nums,
                 remaining - nums[i],
@@ -48,7 +46,7 @@ public class Main {
                 result
             );
 
-            // Undo
+            // Undo the choice
             current.remove(current.size() - 1);
         }
     }
@@ -58,9 +56,8 @@ public class Main {
         int[] nums = {2, 5, 6, 9};
         int target = 9;
 
-        List<List<Integer>> answer =
-                combinationSum(nums, target);
+        List<List<Integer>> result = combinationSum(nums, target);
 
-        System.out.println(answer);
+        System.out.println(result);
     }
 }
